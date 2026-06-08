@@ -1,13 +1,11 @@
 /* ============================================
-   SCRIPT.JS - Agrinho Landing Page
-   Módulos: Acessibilidade, Dados Dinâmicos, Carrossel, Depoimentos, Abas, Acordeão, Animações
+   SCRIPT.JS - Agrinho Landing Page (COMPLETO)
    ============================================ */
 
 // ========== 1. AGUARDAR DOM CARREGADO ==========
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 Agrinho: Site inicializado com sucesso!');
 
-    // Inicializa todas as funcionalidades
     initAOS();
     initMenuMobile();
     initAccessibility();
@@ -21,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initStatsCounter();
 });
 
-// ========== 2. ANIMAÇÃO DE SCROLL (AOS) ==========
+// ========== 2. ANIMAÇÃO DE SCROLL ==========
 function initAOS() {
     AOS.init({
         duration: 800,
@@ -44,7 +42,6 @@ function initMenuMobile() {
             menuToggle.innerHTML = expanded ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
         });
         
-        // Fecha menu ao clicar em link
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
                 navMenu.classList.remove('active');
@@ -55,9 +52,8 @@ function initMenuMobile() {
     }
 }
 
-// ========== 4. ACESSIBILIDADE: ALTO CONTRASTE E FONT SIZE ==========
+// ========== 4. ACESSIBILIDADE ==========
 function initAccessibility() {
-    // ALTO CONTRASTE
     const contrastBtn = document.getElementById('high-contrast-btn');
     if (contrastBtn) {
         contrastBtn.addEventListener('click', () => {
@@ -65,13 +61,11 @@ function initAccessibility() {
             localStorage.setItem('highContrast', document.body.classList.contains('high-contrast'));
         });
         
-        // Carregar preferência salva
         if (localStorage.getItem('highContrast') === 'true') {
             document.body.classList.add('high-contrast');
         }
     }
     
-    // AUMENTAR / DIMINUIR FONTE
     const increaseBtn = document.getElementById('increase-font-btn');
     const decreaseBtn = document.getElementById('decrease-font-btn');
     const resetBtn = document.getElementById('reset-font-btn');
@@ -88,22 +82,19 @@ function initAccessibility() {
             if (currentFontSize < 22) setFontSize(currentFontSize + 2);
         });
     }
-    
     if (decreaseBtn) {
         decreaseBtn.addEventListener('click', () => {
             if (currentFontSize > 12) setFontSize(currentFontSize - 2);
         });
     }
-    
     if (resetBtn) {
         resetBtn.addEventListener('click', () => setFontSize(16));
     }
     
-    // Carregar tamanho salvo
     setFontSize(currentFontSize);
 }
 
-// ========== 5. SCROLL SUAVE PARA LINKS ==========
+// ========== 5. SCROLL SUAVE ==========
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
@@ -115,39 +106,18 @@ function initSmoothScroll() {
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
             }
         });
     });
 }
 
-// ========== 6. CONTEÚDO DINÂMICO (PROBLEMAS, SOLUÇÕES, DADOS) ==========
-// Dados estruturados
+// ========== 6. CONTEÚDO DINÂMICO ==========
 const problemasData = [
-    {
-        icone: 'fas fa-tree',
-        titulo: 'Desmatamento Acelerado',
-        descricao: 'A expansão agropecuária é responsável por 80% do desmatamento na Amazônia, ameaçando biomas essenciais.'
-    },
-    {
-        icone: 'fas fa-flask',
-        titulo: 'Uso Excessivo de Agrotóxicos',
-        descricao: 'Brasil lidera consumo mundial, contaminando solos, água e alimentos, além de causar problemas de saúde.'
-    },
-    {
-        icone: 'fas fa-tint',
-        titulo: 'Escassez Hídrica',
-        descricao: 'Irrigação ineficiente e desperdício pressionam aquíferos; 47% da água usada no agro é perdida.'
-    },
-    {
-        icone: 'fas fa-seedling',
-        titulo: 'Degradação do Solo',
-        descricao: 'Erosão e perda de nutrientes afetam 20% do território nacional, reduzindo produtividade futura.'
-    }
+    { icone: 'fas fa-tree', titulo: 'Desmatamento Acelerado', descricao: 'A expansão agropecuária é responsável por 80% do desmatamento na Amazônia, ameaçando biomas essenciais.' },
+    { icone: 'fas fa-flask', titulo: 'Uso Excessivo de Agrotóxicos', descricao: 'Brasil lidera consumo mundial, contaminando solos, água e alimentos, além de causar problemas de saúde.' },
+    { icone: 'fas fa-tint', titulo: 'Escassez Hídrica', descricao: 'Irrigação ineficiente e desperdício pressionam aquíferos; 47% da água usada no agro é perdida.' },
+    { icone: 'fas fa-seedling', titulo: 'Degradação do Solo', descricao: 'Erosão e perda de nutrientes afetam 20% do território nacional, reduzindo produtividade futura.' }
 ];
 
 const solucoesPorCategoria = {
@@ -172,11 +142,32 @@ const dadosCuriosidades = [
     { numero: '+80%', label: 'da alimentação mundial', curiosidade: 'Vem da agricultura familiar, que ocupa apenas 25% da terra arável.' }
 ];
 
+// IMAGENS COMPLETAS PARA A GALERIA
 const galeriaImagens = [
-    'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&auto=format',
-    'https://images.unsplash.com/photo-1592417817098-8fd3f9db5514?w=800&auto=format',
-    'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&auto=format',
-    'https://images.unsplash.com/photo-1592982537447-6f2a6a0b7b4c?w=800&auto=format'
+    {
+        url: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&auto=format',
+        alt: 'Agricultor utilizando drone para monitoramento de plantação - tecnologia no campo'
+    },
+    {
+        url: 'https://images.unsplash.com/photo-1592417817098-8fd3f9db5514?w=800&auto=format',
+        alt: 'Feira orgânica conectando produtores rurais e consumidores urbanos'
+    },
+    {
+        url: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&auto=format',
+        alt: 'Plantação sustentável com técnicas de conservação do solo'
+    },
+    {
+        url: 'https://images.unsplash.com/photo-1592982537447-6f2a6a0b7b4c?w=800&auto=format',
+        alt: 'Crianças aprendendo sobre agricultura sustentável em projeto educativo'
+    },
+    {
+        url: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&auto=format',
+        alt: 'Campo fértil com plantação diversificada e árvores nativas'
+    },
+    {
+        url: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&auto=format',
+        alt: 'Família rural colhendo alimentos orgânicos'
+    }
 ];
 
 const depoimentosLista = [
@@ -197,10 +188,15 @@ const depoimentosLista = [
         cargo: 'Consumidora consciente, SP',
         texto: 'Passei a comprar direto de feiras orgânicas indicadas pelo projeto. Minha saúde e consciência agradecem!',
         avatar: 'https://randomuser.me/api/portraits/women/45.jpg'
+    },
+    {
+        nome: 'Seu Manoel',
+        cargo: 'Líder comunitário, BA',
+        texto: 'O Agrinho trouxe esperança pra nossa comunidade. Hoje temos água limpa e comida saudável na mesa.',
+        avatar: 'https://randomuser.me/api/portraits/men/75.jpg'
     }
 ];
 
-// Função para carregar tudo dinamicamente
 function loadDynamicContent() {
     // Problemas
     const problemasContainer = document.getElementById('problemas-container');
@@ -272,16 +268,13 @@ function initTabs() {
         btn.addEventListener('click', () => {
             const tabId = btn.getAttribute('data-tab');
             
-            // Remove active de todos
             tabBtns.forEach(b => b.classList.remove('active'));
             panes.forEach(p => p.classList.remove('active'));
             
-            // Ativa o selecionado
             btn.classList.add('active');
             const activePane = document.getElementById(tabId);
             if (activePane) activePane.classList.add('active');
             
-            // Atualiza ARIA
             tabBtns.forEach(b => b.setAttribute('aria-selected', 'false'));
             btn.setAttribute('aria-selected', 'true');
         });
@@ -322,22 +315,24 @@ function initCarousel() {
     track.innerHTML = '';
     galeriaImagens.forEach((img, index) => {
         const imgElement = document.createElement('img');
-        imgElement.src = img;
-        imgElement.alt = `Projeto Agrinho - Imagem ${index + 1}`;
+        imgElement.src = img.url;
+        imgElement.alt = img.alt;
         imgElement.classList.add('carousel-item');
         imgElement.loading = 'lazy';
         track.appendChild(imgElement);
     });
     
     // Cria dots
-    dotsContainer.innerHTML = '';
-    galeriaImagens.forEach((_, i) => {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToSlide(i));
-        dotsContainer.appendChild(dot);
-    });
+    if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        galeriaImagens.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+    }
     
     const prevBtn = document.querySelector('.prev-btn');
     const nextBtn = document.querySelector('.next-btn');
@@ -358,17 +353,15 @@ function initCarousel() {
     }
     
     function updateCarousel() {
-        const slideWidth = track.children[0]?.clientWidth || 0;
         track.style.transform = `translateX(-${currentSlide * 100}%)`;
-        
-        // Atualiza dots
-        document.querySelectorAll('.dot').forEach((dot, i) => {
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === currentSlide);
         });
     }
     
     function resetAutoSlide() {
-        clearInterval(carouselInterval);
+        if (carouselInterval) clearInterval(carouselInterval);
         carouselInterval = setInterval(() => changeSlide(1), 5000);
     }
     
@@ -377,7 +370,7 @@ function initCarousel() {
     resetAutoSlide();
 }
 
-// ========== 10. DEPOIMENTOS (Navegação) ==========
+// ========== 10. DEPOIMENTOS ==========
 let currentDepo = 0;
 
 function initDepoimentos() {
@@ -434,7 +427,6 @@ function initFormSubmit() {
             showFeedback('✅ Obrigado! Em breve entraremos em contato. Juntos, transformamos o agro!', 'success');
             form.reset();
             
-            // Limpa após 4 segundos
             setTimeout(() => {
                 if (feedback) feedback.innerHTML = '';
             }, 4000);
@@ -453,7 +445,7 @@ function initFormSubmit() {
     }
 }
 
-// ========== 12. CONTADOR DE ESTATÍSTICAS (ANIMAÇÃO) ==========
+// ========== 12. CONTADOR DE ESTATÍSTICAS ==========
 function initStatsCounter() {
     const counters = [
         { element: document.getElementById('stat1'), target: 12500, suffix: '+' },
@@ -494,7 +486,7 @@ function initStatsCounter() {
     }
 }
 
-// ========== 13. MICROINTERAÇÕES: FEEDBACK VISUAL EM CLIQUE ==========
+// ========== 13. MICROINTERAÇÕES ==========
 document.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn, .tab-btn, .accordion-header, .depo-nav, .carousel-btn, .access-btn');
     if (btn) {
@@ -505,7 +497,7 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// ========== 14. LOADING SUAVE (simula carregamento elegante) ==========
+// ========== 14. LOADING ==========
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
     console.log('✅ Agrinho: Todos os sistemas carregados!');

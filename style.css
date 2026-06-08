@@ -288,9 +288,19 @@ button {
     margin-top: 70px;
 }
 
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
 .hero-content {
     max-width: 800px;
     padding: var(--spacing-md);
+    z-index: 2;
 }
 
 .hero-badge {
@@ -348,12 +358,17 @@ button {
     padding: var(--spacing-sm) var(--spacing-md);
     border-radius: 60px;
     margin-top: var(--spacing-lg);
+    z-index: 2;
 }
 
 .stat-number {
     font-size: 1.8rem;
     font-weight: 700;
     display: block;
+}
+
+.stat-label {
+    font-size: 0.9rem;
 }
 
 /* ========== CARDS GRID ========== */
@@ -389,6 +404,10 @@ button {
 }
 
 /* ========== SISTEMA DE ABAS ========== */
+.tabs-system {
+    margin-bottom: 2rem;
+}
+
 .tabs-header {
     display: flex;
     justify-content: center;
@@ -420,8 +439,8 @@ button {
 }
 
 @keyframes fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* ========== ACORDEÃO ========== */
@@ -433,6 +452,7 @@ button {
     text-align: center;
     margin-bottom: 1.5rem;
     color: var(--primary-green-dark);
+    font-family: var(--font-heading);
 }
 
 .accordion-item {
@@ -477,6 +497,11 @@ button {
     align-items: center;
 }
 
+.conexao-list {
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
 .conexao-list li {
     margin: 1rem 0;
     display: flex;
@@ -491,6 +516,14 @@ button {
 
 .conexao-image {
     position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.conexao-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
 }
 
 .floating-card {
@@ -509,6 +542,10 @@ button {
 @media (max-width: 768px) {
     .conexao-grid {
         grid-template-columns: 1fr;
+    }
+    .floating-card {
+        right: 10px;
+        bottom: 10px;
     }
 }
 
@@ -543,7 +580,15 @@ button {
     border-radius: 50%;
     width: 40px;
     height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
     z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: var(--primary-green);
 }
 
 .prev-btn {
@@ -566,16 +611,19 @@ button {
     border-radius: 50%;
     background: #ccc;
     cursor: pointer;
+    transition: var(--transition);
 }
 
 .dot.active {
     background: var(--primary-green);
+    width: 30px;
+    border-radius: 10px;
 }
 
 /* ========== DADOS E CURIOSIDADES ========== */
 .dados-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.5rem;
 }
 
@@ -586,6 +634,11 @@ button {
     text-align: center;
     box-shadow: var(--shadow-sm);
     border-bottom: 4px solid var(--primary-green);
+    transition: var(--transition);
+}
+
+.dado-card:hover {
+    transform: translateY(-5px);
 }
 
 .dado-numero {
@@ -594,21 +647,40 @@ button {
     color: var(--primary-green);
 }
 
+.dado-card small {
+    display: block;
+    margin-top: 0.8rem;
+    color: #666;
+    font-size: 0.85rem;
+}
+
 /* ========== DEPOIMENTO ========== */
+.depoimento-section {
+    background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+}
+
 .depoimento-card {
-    background: var(--primary-green-light);
-    color: white;
+    background: rgba(255,255,255,0.95);
     padding: 3rem;
     border-radius: 32px;
     text-align: center;
     max-width: 800px;
     margin: 0 auto;
+    box-shadow: var(--shadow-lg);
 }
 
 .quote-icon {
     font-size: 3rem;
+    color: var(--primary-green);
     opacity: 0.5;
     margin-bottom: 1rem;
+}
+
+.depoimento-card p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    font-style: italic;
 }
 
 .depoimento-author {
@@ -624,13 +696,41 @@ button {
     height: 60px;
     border-radius: 50%;
     object-fit: cover;
+    border: 3px solid var(--primary-green);
 }
 
-.depo-controls {
+.depoimento-author strong {
+    color: var(--primary-green-dark);
+    display: block;
+}
+
+.depoimento-author span {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.depoimento-controls {
     display: flex;
     justify-content: center;
     gap: 1rem;
-    margin-top: 1rem;
+    margin-top: 2rem;
+}
+
+.depo-nav {
+    background: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.depo-nav:hover {
+    background: var(--accent-warm);
+    transform: scale(1.05);
 }
 
 /* ========== CTA ========== */
@@ -638,6 +738,16 @@ button {
     background: linear-gradient(135deg, var(--primary-green-dark), var(--primary-green));
     color: white;
     text-align: center;
+}
+
+.cta-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
 }
 
 .cta-form {
@@ -653,6 +763,11 @@ button {
     border-radius: 50px;
     border: none;
     width: 280px;
+    font-size: 1rem;
+}
+
+.cta-form button {
+    padding: 0.8rem 2rem;
 }
 
 .form-feedback {
@@ -671,4 +786,157 @@ button {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 2rem;
-    margin-bottom
+    margin-bottom: 2rem;
+}
+
+.footer-brand i {
+    font-size: 2rem;
+    color: var(--primary-green-light);
+    margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.footer-links h4,
+.footer-social h4 {
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a:hover {
+    color: var(--accent-warm);
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background: var(--primary-green-light);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+}
+
+/* ========== LOADING PLACEHOLDER ========== */
+.loading-placeholder {
+    text-align: center;
+    padding: 2rem;
+    color: var(--primary-green);
+}
+
+/* ========== RESPONSIVIDADE FINA ========== */
+@media (max-width: 768px) {
+    :root {
+        --spacing-xl: 3rem;
+        --spacing-lg: 2rem;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+        border-radius: 20px;
+        margin: 1rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .carousel-item {
+        height: 250px;
+    }
+    
+    .depoimento-card {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .tabs-header {
+        gap: 0.5rem;
+    }
+    
+    .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dados-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cta-form {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-form input {
+        width: 100%;
+    }
+}
+
+/* ========== ANIMAÇÕES EXTRAS ========== */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.btn-primary:active {
+    animation: pulse 0.3s ease;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-green);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-green-dark);
+}
