@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Agrinho: Conectando campo e cidade para um futuro sustentável. Conheça os problemas do agro e suas soluções inovadoras.">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Agrinho | Conexão Campo-Cidade para um Agro Sustentável</title>
+    
+    <!-- Preconnect para otimização -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- AOS Library (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Reset básico e variáveis serão no CSS externo */
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Skip to content - acessibilidade -->
+    <a href="#main-content" class="skip-link" aria-label="Pular para o conteúdo principal">Pular para o conteúdo principal</a>
+
+    <!-- Botões flutuantes de acessibilidade -->
+    <div class="accessibility-toolbar" role="toolbar" aria-label="Ferramentas de acessibilidade">
+        <button id="high-contrast-btn" class="access-btn" aria-label="Ativar alto contraste" title="Alto Contraste">
+            <i class="fas fa-adjust"></i>
+        </button>
+        <button id="increase-font-btn" class="access-btn" aria-label="Aumentar fonte" title="Aumentar texto">
+            <i class="fas fa-text-height"></i> +
+        </button>
+        <button id="decrease-font-btn" class="access-btn" aria-label="Diminuir fonte" title="Diminuir texto">
+            <i class="fas fa-text-height"></i> -
+        </button>
+        <button id="reset-font-btn" class="access-btn" aria-label="Resetar fonte" title="Fonte padrão">
+            <i class="fas fa-undo-alt"></i>
+        </button>
+    </div>
+
+    <!-- Header / Navegação -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Menu principal">
+            <div class="logo" aria-label="Agrinho - Conexão Campo e Cidade">
+                <i class="fas fa-leaf" aria-hidden="true"></i>
+                <span>Agrinho<span class="logo-dot">.</span></span>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu" role="list">
+                <li><a href="#hero" class="nav-link" aria-label="Início">Início</a></li>
+                <li><a href="#problema" class="nav-link" aria-label="Problemas">Problemas</a></li>
+                <li><a href="#solucao" class="nav-link" aria-label="Soluções">Soluções</a></li>
+                <li><a href="#conexao" class="nav-link" aria-label="Conexão">Conexão</a></li>
+                <li><a href="#galeria" class="nav-link" aria-label="Galeria">Galeria</a></li>
+                <li><a href="#depoimento" class="nav-link" aria-label="Depoimentos">Depoimentos</a></li>
+                <li><a href="#cta" class="btn-nav-cta" aria-label="Quero ajudar">Quero ajudar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- SEÇÃO HERO -->
+        <section id="hero" class="hero" aria-label="Introdução Agrinho">
+            <div class="hero-overlay"></div>
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <span class="hero-badge">🌱 Conexão que transforma</span>
+                <h1>Do campo para a cidade:<br> <span class="highlight">soluções que alimentam o futuro</span></h1>
+                <p>O Agrinho une saberes rurais e urbanos para construir um agronegócio mais humano, sustentável e inovador. Vamos juntos?</p>
+                <div class="hero-buttons">
+                    <a href="#cta" class="btn btn-primary" aria-label="Quero fazer parte">Quero fazer parte <i class="fas fa-arrow-right"></i></a>
+                    <a href="#problema" class="btn btn-outline" aria-label="Entender desafios">Entender desafios</a>
+                </div>
+            </div>
+            <div class="hero-stats" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-item">
+                    <span class="stat-number" id="stat1">0</span>
+                    <span class="stat-label">Pessoas impactadas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat2">0</span>
+                    <span class="stat-label">Propriedades rurais</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat3">0</span>
+                    <span class="stat-label">Projetos realizados</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PROBLEMA (dinâmica) -->
+        <section id="problema" class="section problema-section" aria-label="Problemas do Agronegócio">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Desafios reais</span>
+                    <h2>Os problemas centrais do agro</h2>
+                    <p>Questões que afetam a produção, o meio ambiente e a vida no campo — e que pedem nossa atenção urgente.</p>
+                </div>
+                <div class="cards-grid" id="problemas-container" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Cards serão inseridos via JS -->
+                    <div class="loading-placeholder"><i class="fas fa-spinner fa-pulse"></i> Carregando...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOLUÇÃO (dinâmica + abas/acordeão) -->
+        <section id="solucao" class="section solucao-section bg-light" aria-label="Soluções Sustentáveis">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Inovação com propósito</span>
+                    <h2>Soluções que regeneram</h2>
+                    <p>Tecnologia, sabedoria popular e sustentabilidade lado a lado.</p>
+                </div>
+                
+                <!-- Sistema de Abas -->
+                <div class="tabs-system" data-aos="fade-up">
+                    <div class="tabs-header" role="tablist" aria-label="Categorias de soluções">
+                        <button class="tab-btn active" data-tab="tab1" role="tab" aria-selected="true" id="tab1-btn">Tecnologia</button>
+                        <button class="tab-btn" data-tab="tab2" role="tab" aria-selected="false" id="tab2-btn">Práticas agroecológicas</button>
+                        <button class="tab-btn" data-tab="tab3" role="tab" aria-selected="false" id="tab3-btn">Políticas públicas</button>
+                    </div>
+                    <div class="tabs-content">
+                        <div class="tab-pane active" id="tab1" role="tabpanel" aria-labelledby="tab1-btn">
+                            <div class="cards-grid" id="solucoes-tech-container"></div>
+                        </div>
+                        <div class="tab-pane" id="tab2" role="tabpanel" aria-labelledby="tab2-btn">
+                            <div class="cards-grid" id="solucoes-eco-container"></div>
+                        </div>
+                        <div class="tab-pane" id="tab3" role="tabpanel" aria-labelledby="tab3-btn">
+                            <div class="cards-grid" id="solucoes-politicas-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordeão extra (fatos curiosos) -->
+                <div class="accordion-section" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="accordion-title">📘 Como essas soluções impactam no dia a dia?</h3>
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="accordion1">
+                            <span>🌾 Na prática, o que muda para o pequeno agricultor?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-body" id="accordion1">
+                            <p>Acesso a tecnologias de baixo custo, como bioinsumos e irrigação eficiente, aumenta a produtividade sem agredir o solo. Cooperativas fortalecidas garantem preço justo e menor dependência de grandes indústrias.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="accordion2">
+                            <span>🏙️ E na cidade, qual o benefício direto?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-body" id="accordion2">
+                            <p>Alimentos mais saudáveis, redução de preços pela logística eficiente, menor impacto ambiental e fortalecimento da economia local com feiras orgânicas e circuitos curtos de comercialização.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO CONEXÃO CAMPO-CIDADE -->
+        <section id="conexao" class="section conexao-section" aria-label="Conexão Campo e Cidade">
+            <div class="container">
+                <div class="conexao-grid">
+                    <div class="conexao-content" data-aos="fade-right">
+                        <span class="section-tag">Ponte que alimenta</span>
+                        <h2>Quando o campo e a cidade se encontram, todos ganham</h2>
+                        <p>O projeto Agrinho celebra essa aliança: o produtor rural ganha visibilidade e justiça; o consumidor urbano ganha saúde e consciência. Uma corrente do bem que transforma realidades.</p>
+                        <ul class="conexao-list">
+                            <li><i class="fas fa-hand-holding-heart"></i> Fortalecimento da agricultura familiar</li>
+                            <li><i class="fas fa-store"></i> Feiras livres e entrega direta</li>
+                            <li><i class="fas fa-chalkboard-user"></i> Educação ambiental nas escolas</li>
+                            <li><i class="fas fa-recycle"></i> Logística reversa e economia circular</li>
+                        </ul>
+                        <a href="#cta" class="btn btn-primary">Quero me conectar <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="conexao-image" data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1592417817098-8fd3f9db5514?w=600&auto=format" alt="Mãos unindo campo e cidade - pessoas em feira orgânica" loading="lazy">
+                        <div class="floating-card">
+                            <i class="fas fa-handshake"></i>
+                            <p>+2.300 parcerias ativas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO GALERIA (carrossel) -->
+        <section id="galeria" class="section galeria-section bg-light" aria-label="Galeria de Projetos">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Imagens que inspiram</span>
+                    <h2>Histórias em movimento</h2>
+                    <p>Projetos que conectam pessoas, terra e tecnologia.</p>
+                </div>
+                
+                <div class="carousel-container" data-aos="fade-up">
+                    <div class="carousel-wrapper">
+                        <button class="carousel-btn prev-btn" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                        <div class="carousel-track" id="carouselTrack">
+                            <!-- Imagens dinâmicas via JS -->
+                        </div>
+                        <button class="carousel-btn next-btn" aria-label="Próximo"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DADOS E CURIOSIDADES -->
+        <section id="dados" class="section dados-section" aria-label="Dados e Curiosidades">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Números que contam histórias</span>
+                    <h2>Dados e curiosidades do agro</h2>
+                </div>
+                <div class="dados-grid" id="dados-container" data-aos="fade-up">
+                    <!-- Dados preenchidos via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPOIMENTO -->
+        <section id="depoimento" class="section depoimento-section" aria-label="Depoimentos">
+            <div class="container">
+                <div class="depoimento-card" data-aos="zoom-in">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p id="depoimento-text">Carregando depoimento inspirador...</p>
+                    <div class="depoimento-author">
+                        <img id="depoimento-avatar" src="" alt="Foto do depoente">
+                        <div>
+                            <strong id="depoimento-nome"></strong>
+                            <span id="depoimento-cargo"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="depoimento-controls">
+                    <button id="prev-depo" class="depo-nav" aria-label="Depoimento anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button id="next-depo" class="depo-nav" aria-label="Próximo depoimento"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="cta" class="section cta-section" aria-label="Chamada para ação">
+            <div class="container">
+                <div class="cta-content" data-aos="flip-up">
+                    <h2>Junte-se a essa corrente do bem</h2>
+                    <p>Seja um parceiro Agrinho. Doe seu tempo, conhecimento ou recursos. Transforme vidas através da conexão campo-cidade.</p>
+                    <form id="cta-form" class="cta-form">
+                        <input type="email" id="cta-email" placeholder="Seu melhor e-mail" aria-label="E-mail para contato" required>
+                        <button type="submit" class="btn btn-primary">Quero participar <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                    <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-leaf"></i> Agrinho<span class="logo-dot">.</span>
+                    <p>Conexão que alimenta o futuro.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Mapa do site</h4>
+                    <ul>
+                        <li><a href="#hero">Início</a></li>
+                        <li><a href="#problema">Problemas</a></li>
+                        <li><a href="#solucao">Soluções</a></li>
+                        <li><a href="#conexao">Conexão</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Nos siga</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Agrinho - Educação e Conexão Campo-Cidade. Todos os direitos reservados.</p>
+                <p>Projeto desenvolvido para impacto social positivo 🌱</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
